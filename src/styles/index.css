@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+/*
+  ==========================================================================
+  CONINFRA DESIGN TOKENS
+  Edit these to retune the whole site from one place.
+  ==========================================================================
+*/
+@theme {
+  /* ---- Brand palette ---- */
+  --color-ci-red: #d81e2c;
+  --color-ci-red-dark: #a8131f;
+  --color-ci-red-glow: #c8102e;
+
+  /* ---- Aurora dark base ---- */
+  --color-ci-black: #050505;
+  --color-ci-dark: #0d0d0d;
+  --color-ci-dark-red: #2b0505;
+  --color-ci-charcoal: #111111;
+  --color-ci-steel: #1a1a1a;
+  --color-ci-panel: #161616;
+
+  /* ---- Text ---- */
+  --color-ci-graphite: #6b6f76;
+  --color-ci-concrete: #f0ede8;
+  --color-ci-line: #2a2a2a;
+  --color-ci-amber: #f2a900;
+
+  /* ---- Type families ---- */
+  --font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-ci-black);
+  color: #f0ede8;
+}
+
+::selection {
+  background: var(--color-ci-red);
+  color: white;
+}
+
+/* visible keyboard focus everywhere */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-ci-red);
+  outline-offset: 3px;
+}
+
+/* ---- Blueprint grid backdrop ---- */
+.blueprint-grid {
+  background-image:
+    linear-gradient(rgba(243, 241, 236, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(243, 241, 236, 0.03) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.blueprint-grid-light {
+  background-image:
+    linear-gradient(rgba(20, 21, 26, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 21, 26, 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* ---- Scanning line used inside ScanFrame ---- */
+@keyframes scan-sweep {
+  0%   { top: -10%; opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { top: 110%; opacity: 0; }
+}
+
+.scan-sweep {
+  animation: scan-sweep 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* ---- Aurora drift — slow, cinematic orb movement ---- */
+@keyframes aurora-drift-a {
+  0%,100% { transform: translate(0, 0) scale(1); }
+  33%     { transform: translate(40px, -30px) scale(1.08); }
+  66%     { transform: translate(-25px, 20px) scale(0.96); }
+}
+
+@keyframes aurora-drift-b {
+  0%,100% { transform: translate(0, 0) scale(1); }
+  40%     { transform: translate(-50px, 25px) scale(1.05); }
+  70%     { transform: translate(30px, -20px) scale(0.98); }
+}
+
+@keyframes aurora-drift-c {
+  0%,100% { transform: translate(0, 0) scale(1); }
+  50%     { transform: translate(20px, 40px) scale(1.06); }
+}
+
+.aurora-a { animation: aurora-drift-a 22s ease-in-out infinite; }
+.aurora-b { animation: aurora-drift-b 28s ease-in-out infinite; }
+.aurora-c { animation: aurora-drift-c 18s ease-in-out infinite; }
+
+/* ---- Hazard pinstripe ---- */
+.hazard-stripe {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-ci-amber) 0px,
+    var(--color-ci-amber) 10px,
+    var(--color-ci-charcoal) 10px,
+    var(--color-ci-charcoal) 20px
+  );
+}
+
+/* ---- Glassmorphism card ---- */
+.glass-card {
+  background: rgba(20, 20, 20, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(200, 16, 46, 0.12);
+}
+
+/* ---- Input styling ---- */
+.aurora-input {
+  background: rgba(26, 26, 26, 0.8);
+  border: 1px solid rgba(42, 42, 42, 1);
+  color: #f0ede8;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.aurora-input:focus {
+  border-color: var(--color-ci-red);
+  box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.12);
+  outline: none;
+}
+
+/* ---- Numeric tabular display for stat counters ---- */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Custom scrollbar ---- */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--color-ci-black); }
+::-webkit-scrollbar-thumb {
+  background: var(--color-ci-line);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-ci-red); }
