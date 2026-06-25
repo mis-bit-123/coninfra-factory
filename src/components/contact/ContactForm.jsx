@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { FiSend } from 'react-icons/fi';
 
 // ✅ STEP: Paste your Google Apps Script Web App URL here after deploying GAS
-const GAS_URL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbxoyDkEDpX6J5fmzFRzZFKPb8bbgSH6RKHET63tpTY6anZWjISpfoQgxqCIMaGS9vmawA/exec';
 
 const initialState = { name: '', phone: '', email: '', message: '' };
 
